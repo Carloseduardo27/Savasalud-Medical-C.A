@@ -6,6 +6,7 @@
 
 import { h, clear } from '../../utils/dom.js';
 import { formatNumber } from '../../utils/format.js';
+import { createIcon } from '../../utils/icons.js';
 
 /**
  * @param {HTMLElement} mount
@@ -113,8 +114,13 @@ export const renderProductsList = (mount, opts = {}) => {
         h('td', {}, [
           h(
             'a',
-            { class: 'btn btn--ghost btn--sm', href: `#/products/${p.id}` },
-            ['Ver'],
+            {
+              class: 'btn btn--ghost btn--sm',
+              href: `#/products/${p.id}`,
+              'aria-label': 'Ver detalle',
+              title: 'Ver detalle',
+            },
+            [createIcon('eye', { size: 16 })],
           ),
         ]),
       ]);

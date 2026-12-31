@@ -6,6 +6,7 @@
 
 import { h, clear } from '../../utils/dom.js';
 import { formatCurrency, formatDate } from '../../utils/format.js';
+import { createIcon } from '../../utils/icons.js';
 
 /**
  * @param {HTMLElement} mount
@@ -183,8 +184,13 @@ export const renderPurchasesList = (mount, opts = {}) => {
         h('td', {}, [
           h(
             'a',
-            { class: 'btn btn--ghost btn--sm', href: `#/purchases/${it.id}` },
-            ['Ver'],
+            {
+              class: 'btn btn--ghost btn--sm',
+              href: `#/purchases/${it.id}`,
+              'aria-label': 'Ver detalle',
+              title: 'Ver detalle',
+            },
+            [createIcon('eye', { size: 16 })],
           ),
         ]),
       ]);

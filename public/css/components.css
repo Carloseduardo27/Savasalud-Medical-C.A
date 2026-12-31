@@ -837,3 +837,149 @@
 [data-theme='dark'] .auth-link:hover {
   color: #7dd3fc;
 }
+/* ============================================================
+   Responsive tables → cards en móvil (Fase UI)
+   ============================================================ */
+
+/* Fix sticky: la cabecera de tabla debe quedar bajo el #header de la app */
+.table th {
+  top: var(--header-height);
+  z-index: 20;
+}
+
+/* Espaciado vertical entre tablas consecutivas y entre card + tabla */
+.table-wrapper + .table-wrapper,
+.card + .table-wrapper,
+.table-wrapper + .card {
+  margin-top: var(--space-4);
+}
+
+/* Grupo de acciones inline (ej: Comprar + Kardex en Reorden) */
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.table-actions > .btn {
+  flex-shrink: 0;
+}
+
+/* ===== Mobile: transformar filas en tarjetas apiladas ===== */
+@media (max-width: 640px) {
+  .table-wrapper {
+    overflow-x: visible;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  /* Si la tabla está dentro de una card (ej. Reportes) quitamos el borde/padding
+     de la card para no duplicar visual con las tarjetas de cada fila */
+  .card:has(> .table-wrapper) {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .table,
+  .table thead,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Ocultar cabecera visualmente pero conservar accesibilidad */
+  .table thead {
+    position: absolute;
+    left: -9999px;
+    visibility: hidden;
+    height: 0;
+  }
+
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* Cada <tr> es una tarjeta */
+  .table tbody tr {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    box-shadow: var(--shadow-sm);
+    margin: 0;
+  }
+
+  .table tbody tr:hover {
+    background: var(--color-bg-elevated);
+  }
+
+  /* Cada <td> es una fila label → valor */
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    text-align: right;
+    word-break: break-word;
+    min-height: 32px;
+  }
+
+  .table td:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .table td:first-child {
+    padding-top: 0;
+  }
+
+  /* Label via data-label (auto-inyectado por dom.js) */
+  .table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    text-align: left;
+    flex-shrink: 0;
+    max-width: 45%;
+  }
+
+  /* Celdas sin label (ej: columna de acciones) alineadas a la derecha */
+  .table td[data-label=""],
+  .table td:not([data-label]) {
+    justify-content: flex-end;
+  }
+
+  .table td[data-label=""]::before,
+  .table td:not([data-label])::before {
+    display: none;
+  }
+
+  /* Grupo de acciones alineado a la derecha */
+  .table-actions {
+    justify-content: flex-end;
+  }
+
+  .table {
+    overflow: visible;
+  }
+
+  .table td.num {
+    font-family: var(--font-mono);
+  }
+}

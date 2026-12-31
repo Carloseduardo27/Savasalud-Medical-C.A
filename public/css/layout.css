@@ -922,3 +922,15 @@
   font-size: var(--text-sm);
   color: var(--color-text);
 }
+
+/* ============================================================
+   Espaciado vertical consistente entre secciones de página
+   ============================================================ */
+
+/* Cualquier hijo directo de .page que siga a otro recibe margen superior.
+   Como .page es bloque, los márgenes colapsan con los existentes
+   (.page-header tiene margin-bottom: var(--space-6) → gana).
+   Esto garantiza separación entre card/form → tabla. */
+.page > * + * {
+  margin-top: var(--space-4);
+}

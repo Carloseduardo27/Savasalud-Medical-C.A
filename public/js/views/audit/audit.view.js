@@ -5,6 +5,7 @@
 
 import { h, clear } from '../../utils/dom.js';
 import { formatDateTime } from '../../utils/format.js';
+import { createIcon } from '../../utils/icons.js';
 
 const ENTITY_TYPES = [
   'user',
@@ -278,9 +279,16 @@ export const renderAuditList = (mount, opts = {}) => {
           [a.ip_address || '—'],
         ),
         h('td', {}, [
-          h('a', { class: 'btn btn--ghost btn--sm', href: `#/audit/${a.id}` }, [
-            'Ver',
-          ]),
+          h(
+            'a',
+            {
+              class: 'btn btn--ghost btn--sm',
+              href: `#/audit/${a.id}`,
+              'aria-label': 'Ver detalle',
+              title: 'Ver detalle',
+            },
+            [createIcon('eye', { size: 16 })],
+          ),
         ]),
       ]);
     });

@@ -40,6 +40,29 @@ export const h = (tag, attrs = {}, children = []) => {
     }
   }
 
+  // Auto-label para tablas responsive (usado por el CSS mobile).
+  // Cuando se construye una <table> con h(), copia los textos de <thead> th
+  // como data-label en cada <td> del <tbody>, para que el CSS pueda mostrar
+  // "Label: value" en cada fila al apilarla como tarjeta en móvil.
+  if (tag === 'table') {
+    const thead = el.querySelector('thead');
+    const tbody = el.querySelector('tbody');
+    if (thead && tbody) {
+      const labels = Array.from(thead.querySelectorAll('th')).map((th) =>
+        th.textContent.trim(),
+      );
+      if (labels.length > 0) {
+        tbody.querySelectorAll('tr').forEach((tr) => {
+          Array.from(tr.children).forEach((cell, i) => {
+            if (cell.tagName === 'TD' && !cell.hasAttribute('data-label')) {
+              cell.setAttribute('data-label', labels[i] || '');
+            }
+          });
+        });
+      }
+    }
+  }
+
   return el;
 };
 

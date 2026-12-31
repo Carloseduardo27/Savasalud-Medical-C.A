@@ -120,23 +120,24 @@ export const renderReorder = (mount, opts = {}) => {
           ),
         ]),
         h('td', {}, [
-          h(
-            'a',
-            {
-              class: 'btn btn--primary btn--sm',
-              href: '#/purchases/new',
-            },
-            ['Comprar'],
-          ),
-          ' ',
-          h(
-            'a',
-            {
-              class: 'btn btn--ghost btn--sm',
-              href: `#/stock/${productId}/kardex`,
-            },
-            ['Kardex'],
-          ),
+          h('div', { class: 'table-actions' }, [
+            h(
+              'a',
+              {
+                class: 'btn btn--primary btn--sm',
+                href: '#/purchases/new',
+              },
+              ['Comprar'],
+            ),
+            h(
+              'a',
+              {
+                class: 'btn btn--ghost btn--sm',
+                href: `#/stock/${productId}/kardex`,
+              },
+              ['Kardex'],
+            ),
+          ]),
         ]),
       ]);
     });

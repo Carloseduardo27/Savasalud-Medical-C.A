@@ -4,6 +4,7 @@
  */
 
 import { h, clear } from '../../utils/dom.js';
+import { createIcon } from '../../utils/icons.js';
 
 /**
  * @param {HTMLElement} mount
@@ -77,8 +78,13 @@ export const renderSuppliersList = (mount, opts = {}) => {
         h('td', {}, [
           h(
             'a',
-            { class: 'btn btn--ghost btn--sm', href: `#/suppliers/${s.id}` },
-            ['Ver'],
+            {
+              class: 'btn btn--ghost btn--sm',
+              href: `#/suppliers/${s.id}`,
+              'aria-label': 'Ver detalle',
+              title: 'Ver detalle',
+            },
+            [createIcon('eye', { size: 16 })],
           ),
         ]),
       ]),
