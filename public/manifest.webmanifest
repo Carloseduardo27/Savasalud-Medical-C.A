@@ -1,0 +1,22 @@
+{
+  "name": "Inventario Fiscal — PWA",
+  "short_name": "Inventario",
+  "description": "Control de Inventario, Compras, Ventas y Auditoría con Blindaje Fiscal",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

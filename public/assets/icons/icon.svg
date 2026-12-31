@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Inventario Fiscal">
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 160h256v192H128z"/>
+    <path d="M128 232h256"/>
+    <path d="M208 160v192"/>
+  </g>
+  <circle cx="352" cy="352" r="56" fill="#f59e0b"/>
+  <path d="M352 328v48M328 352h48" stroke="#0f172a" stroke-width="20" stroke-linecap="round"/>
+</svg>
